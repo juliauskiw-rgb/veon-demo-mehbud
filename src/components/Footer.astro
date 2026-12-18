@@ -1,0 +1,38 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, socials, directions, FUTURE } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo />
+      <p>Блог заводу архітектурних металевих систем: паркани, фасади, стелі, сад і город.</p>
+    </div>
+    <div>
+      <h2 class="site-footer__title">Рубрики</h2>
+      <ul class="site-footer__list">
+        {directions.map((d) => <li><FutureLink note={FUTURE} class="link-future link-future--inverse">{d.name}</FutureLink></li>)}
+        <li><FutureLink note={FUTURE} class="link-future link-future--inverse">Новини</FutureLink></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__title">Контакти</h2>
+      <ul class="site-footer__list">
+        <li><a href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a></li>
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+        <li>{contacts.address}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__title">Соцмережі</h2>
+      <ul class="site-footer__list">
+        {socials.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>© 2001–2026 Завод «Мехбуд»</p>
+    <FutureLink note={FUTURE} class="link-future link-future--inverse">Політика конфіденційності</FutureLink>
+  </div>
+</footer>

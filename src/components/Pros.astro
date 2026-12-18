@@ -1,0 +1,28 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { proServices, mailPro, mailDealer, contacts, FUTURE } from "../data/site";
+---
+<Section id="pros" class="pros">
+  <div class="container pros__grid">
+    <div class="pros__main">
+      <h2>Архітекторам, забудовникам, партнерам</h2>
+      <p class="pros__lead">Для об'єктів з фасадами й стелями завод працює разом із проєктувальником — від вузла до шеф-монтажу.</p>
+      <ul class="pros__list">
+        {proServices.map((s) => <li>{s}</li>)}
+      </ul>
+      <a class="btn btn--light btn--lg" href={mailPro}><Icon name="mail" /> Надіслати креслення</a>
+      <p class="pros__mail">або напишіть на <a class="link-inverse" href={mailPro}>{contacts.email}</a></p>
+    </div>
+    <aside class="pros__dealer" aria-labelledby="dealer-t">
+      <h3 id="dealer-t">Дилерська програма</h3>
+      <p>Шукаємо партнерів у регіонах: програма діє по всій Україні. Напишіть, з якого ви міста і що плануєте продавати.</p>
+      <div class="pros__dealer-actions">
+        <a class="link-inverse" href={mailDealer}>Обговорити партнерство</a>
+        <a class="link-inverse" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+        <FutureLink note={FUTURE} class="link-future link-future--inverse">Умови програми</FutureLink>
+      </div>
+    </aside>
+  </div>
+</Section>

@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, waGeneral } from "../data/site";
+---
+<div class="mobile-bar" data-rec="R-005" data-mobile-bar>
+  <a class="mobile-bar__btn mobile-bar__btn--call" href={contacts.phoneMain.href}><Icon name="phone" /> Подзвонити</a>
+  <a class="mobile-bar__btn mobile-bar__btn--wa" href={waGeneral}><Icon name="wa" /> WhatsApp</a>
+</div>

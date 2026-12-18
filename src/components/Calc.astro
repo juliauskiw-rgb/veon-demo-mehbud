@@ -1,0 +1,48 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts, waGeneral } from "../data/site";
+const mailCalc = `mailto:${contacts.email}?subject=${encodeURIComponent("Запит на прорахунок")}&body=${encodeURIComponent("Добрий день!\n\nНапрям: …\nРозміри: …\nМісто: …\n\nФото або ескіз — у вкладенні.")}`;
+---
+<Section id="calc" rec="R-004" class="calc">
+  <div class="container calc__grid">
+    <div class="calc__intro">
+      <h2>Прорахунок</h2>
+      <p class="calc__lead">Ціни залежать від розмірів, металу й кольору, тому розрахунок — за запитом. Надішліть задачу зручним способом.</p>
+      <h3 class="calc__sub">Що підготувати</h3>
+      <ol class="calc__prep">
+        <li><span><strong>Розміри</strong> — довжина, висота або площа.</span></li>
+        <li><span><strong>Фото, ескіз чи креслення</strong> — ділянки, фасаду або приміщення.</span></li>
+        <li><span><strong>Напрям і місто</strong> — паркан, фасад, стеля, сад; куди доставити.</span></li>
+      </ol>
+    </div>
+    <div class="calc__channels">
+      <a class="channel" href={waGeneral}>
+        <Icon name="wa" size={28} />
+        <span class="channel__body"><span class="channel__name">WhatsApp</span><span class="channel__value">{contacts.whatsapp.label}</span></span>
+        <Icon name="arrow" size={22} />
+      </a>
+      <a class="channel" href={contacts.phoneMain.href}>
+        <Icon name="phone" size={28} />
+        <span class="channel__body"><span class="channel__name">Телефон</span><span class="channel__value">{contacts.phoneMain.label}</span></span>
+        <Icon name="arrow" size={22} />
+      </a>
+      <a class="channel" href={mailCalc}>
+        <Icon name="mail" size={28} />
+        <span class="channel__body"><span class="channel__name">E-mail</span><span class="channel__value">{contacts.email}</span></span>
+        <Icon name="arrow" size={22} />
+      </a>
+      <div class="calc__info">
+        <div>
+          <h3 class="calc__info-title">Інші лінії</h3>
+          <ul class="calc__phones">{contacts.phones.slice(1).map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3 class="calc__info-title">Офіс</h3>
+          <p><a href={contacts.map} rel="noopener" target="_blank">{contacts.address}<span class="visually-hidden"> (карта відкриється в новій вкладці)</span></a><br />{contacts.addressNote}</p>
+          <p>{contacts.hours}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

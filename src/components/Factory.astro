@@ -1,0 +1,27 @@
+---
+import Section from "./Section.astro";
+import { steps, people } from "../data/site";
+---
+<Section id="factory" class="factory">
+  <div class="container">
+    <div class="factory__head">
+      <h2>Пишемо з цеху</h2>
+      <p class="section-head__text">Блог веде завод із власним виробництвом: метал для парканів, фасадів і стель проходить у нас усі етапи — від різки до доставки.</p>
+    </div>
+    <ol class="route" data-reveal>
+      {steps.map((s, i) => (
+        <li class:list={["route__step", { "route__step--paint": s.paint }]}>
+          <span class="route__bar" aria-hidden="true">{i >= 3 ? <span class="route__fill route__fill--ral"><span></span><span></span><span></span><span></span></span> : <span class="route__fill"></span>}{s.paint && <span class="route__cover"></span>}</span>
+          <h3 class="route__name">{s.name}</h3>
+          <p class="route__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="people">
+      <h3 class="people__title">Люди заводу, до яких потрапить ваше питання</h3>
+      <ul class="people__list">
+        {people.map((p) => <li class="person"><span class="person__name">{p.name}</span><span class="person__role">{p.role}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</Section>

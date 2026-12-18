@@ -1,0 +1,32 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, directions, waGeneral, FUTURE } from "../data/site";
+---
+<Section id="hero" rec="R-001" class="hero">
+  <div class="container hero__inner">
+    <h1 class="hero__title">Блог заводу «Мехбуд»: як обрати металевий паркан, фасад, стелю і рішення для саду</h1>
+    <div class="hero__row">
+      <p class="hero__lead">Пише завод, який понад 20 років ріже, гне й фарбує метал для парканів, фасадів і стель. Прочитали — надішліть розміри, і ми порахуємо ваш варіант.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href={waGeneral}><Icon name="wa" /> Написати у WhatsApp</a>
+        <a class="hero__phone" href={contacts.phoneMain.href}><Icon name="phone" /> {contacts.phoneMain.label}</a>
+      </div>
+    </div>
+  </div>
+  <nav class="plates" aria-label="Оберіть напрям">
+    {directions.map((d, i) => (
+      <a class={`plate plate--${d.key}`} href={`#${d.id}`} style={`--i:${i}`} data-plate>
+        <span class="plate__name">{d.name}</span>
+        <span class="plate__ral"><span class="plate__code">{d.ral}</span><span class="plate__ral-name"> {d.ralName}</span></span>
+        <span class="plate__arrow"><Icon name="arrow-down" size={22} /></span>
+      </a>
+    ))}
+  </nav>
+  <div class="container hero__news">
+    <span class="hero__news-label">Нове в блозі</span>
+    <time datetime="2026-12-18">18.12.2026</time>
+    <FutureLink note={FUTURE} class="hero__news-link">Накривки для стовпів огорожі: матеріали, розміри й монтаж</FutureLink>
+  </div>
+</Section>

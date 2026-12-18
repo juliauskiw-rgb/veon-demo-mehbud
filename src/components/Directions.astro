@@ -1,0 +1,31 @@
+---
+import Section from "./Section.astro";
+import DirectionBand from "./DirectionBand.astro";
+import Icon from "./Icon.astro";
+import { directions, custom } from "../data/site";
+const [parkany, fasady, steli, sad] = directions;
+---
+<Section id="directions" rec="R-002" class="directions">
+  <div class="container section-head">
+    <h2>Напрями заводу</h2>
+    <p class="section-head__text">Кожен напрям — це те, що завод виготовляє сам, і статті, які допоможуть обрати. Колір смуги — відтінок RAL, у який ми фарбуємо метал.</p>
+  </div>
+  <div class="bands">
+    <DirectionBand d={parkany!} size="wide" />
+    <div class="bands__pair">
+      <DirectionBand d={fasady!} size="half" />
+      <DirectionBand d={steli!} size="half" />
+    </div>
+    <DirectionBand d={sad!} size="narrow" />
+    <article id={custom.id} class="band band--eskiz" aria-labelledby={`${custom.id}-t`}>
+      <div class="band__inner band__inner--eskiz">
+        <div>
+          <p class="band__ral">RAL — за вашим вибором</p>
+          <h3 class="band__title" id={`${custom.id}-t`}>{custom.name}</h3>
+          <p class="band__items">{custom.text}</p>
+        </div>
+        <a class="btn btn--primary band__cta" href={custom.wa}><Icon name="wa" /> <span>{custom.cta.replace(" у WhatsApp", "")}<span class="cta-tail"> у WhatsApp</span></span></a>
+      </div>
+    </article>
+  </div>
+</Section>

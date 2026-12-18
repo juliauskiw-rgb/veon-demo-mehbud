@@ -1,0 +1,29 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { guides, directions, FUTURE } from "../data/site";
+const dirName = Object.fromEntries(directions.map((d) => [d.key, d.short]));
+const tabs = [{ key: "all", label: "Усі" }, ...directions.filter((d) => guides.filter((g) => g.dir === d.key).length >= 2).map((d) => ({ key: d.key, label: d.short }))];
+---
+<Section id="guides" rec="R-003" class="guides">
+  <div class="container">
+    <div class="guides__head">
+      <h2>Як обрати</h2>
+      <p class="section-head__text">Гіди блогу про продукцію заводу: матеріали, висоту, колір, кріплення.</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Фільтр за напрямом" hidden data-tabs>
+      {tabs.map((t, i) => <button type="button" class="tab" aria-pressed={i === 0 ? "true" : "false"} data-filter={t.key}>{t.label}</button>)}
+    </div>
+    <ol class="index" data-index>
+      {guides.map((g) => (
+        <li class={`index__row index__row--${g.dir}`} data-dir={g.dir}>
+          <FutureLink note={FUTURE} class="index__link">
+            <span class="index__title">{g.title}</span>
+          </FutureLink>
+          <span class="index__meta">{dirName[g.dir]}{g.date && <> · <time datetime="2026-12-18">{g.date}</time></>}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="guides__all"><FutureLink note={FUTURE} class="link-future">Усі гіди блогу</FutureLink></p>
+  </div>
+</Section>

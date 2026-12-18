@@ -1,0 +1,23 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE, type Dir } from "../data/site";
+interface Props { d: Dir; size: "wide" | "half" | "narrow"; }
+const { d, size } = Astro.props;
+---
+<article id={d.id} class={`band band--${d.key} band--${size} band--${d.tone}`} aria-labelledby={`${d.id}-t`}>
+  <div class="band__inner">
+    <header class="band__head">
+      <p class="band__ral"><span class="band__code">{d.ral}</span> · {d.ralName}</p>
+      <h3 class="band__title" id={`${d.id}-t`}><span class="band__title-text" data-reveal>{d.name}</span></h3>
+      <p class="band__items">{d.items}</p>
+    </header>
+    <div class="band__read">
+      <p class="band__read-label">Почитати перед замовленням</p>
+      <ul class="band__guides">
+        {d.guides.map((g) => <li><FutureLink note={FUTURE} class="band__guide">{g}</FutureLink></li>)}
+      </ul>
+    </div>
+    <a class="btn btn--band band__cta" href={d.wa}><Icon name="wa" /> <span>{d.cta.replace(" у WhatsApp", "")}<span class="cta-tail"> у WhatsApp</span></span></a>
+  </div>
+</article>

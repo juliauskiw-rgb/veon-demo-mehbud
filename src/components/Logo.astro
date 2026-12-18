@@ -1,0 +1,7 @@
+---
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<a href="#top" class:list={["logo", cls]} aria-label="Мехбуд — на початок сторінки">
+  <img src="/img/mehbud-logo.png" width="70" height="39" alt="Мехбуд" decoding="async" />
+</a>

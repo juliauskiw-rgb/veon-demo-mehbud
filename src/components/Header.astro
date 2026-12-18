@@ -1,0 +1,44 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, waGeneral, FUTURE } from "../data/site";
+const nav = [
+  { href: "#directions", label: "Напрями" },
+  { href: "#guides", label: "Як обрати" },
+  { href: "#factory", label: "Завод" },
+  { href: "#pros", label: "Партнерам" },
+  { href: "#calc", label: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__row">
+    <Logo />
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-nav>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__aside">
+      <ul class="langs" aria-label="Мова сайту">
+        <li><span class="langs__current" aria-current="true">UK</span></li>
+        <li><FutureLink note={FUTURE} class="langs__item">EN</FutureLink></li>
+        <li><FutureLink note={FUTURE} class="langs__item">RU</FutureLink></li>
+      </ul>
+      <a class="btn btn--primary btn--sm site-header__cta" href="#calc">Прорахунок</a>
+      <a class="site-header__tel" href={contacts.phoneMain.href} aria-label={`Подзвонити ${contacts.phoneMain.label}`}><Icon name="phone" size={22} /></a>
+      <details class="menu">
+        <summary class="menu__toggle" aria-label="Меню"><Icon name="menu" size={24} /><span class="menu__label">Меню</span></summary>
+        <div class="menu__panel">
+          <ul class="menu__list">
+            {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+          </ul>
+          <div class="menu__actions">
+            <a class="btn btn--light btn--lg" href={waGeneral} data-rec="R-001"><Icon name="wa" /> Написати у WhatsApp</a>
+            <a class="menu__phone" href={contacts.phoneMain.href}><Icon name="phone" /> {contacts.phoneMain.label}</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

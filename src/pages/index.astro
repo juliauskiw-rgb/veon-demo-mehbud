@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Guides from "../components/Guides.astro";
+import Factory from "../components/Factory.astro";
+import Pros from "../components/Pros.astro";
+import Calc from "../components/Calc.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import "../styles/site.css";
+import { contacts, socials } from "../data/site";
+
+const title = "Блог заводу «Мехбуд»: паркани, фасади, стелі з металу";
+const description = "Як обрати металевий паркан, фасад, стелю і рішення для саду. Пише завод «Мехбуд». Надішліть розміри у WhatsApp — порахуємо ваш варіант.";
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Завод «Мехбуд»",
+      email: contacts.email,
+      telephone: contacts.phones.map((p) => p.href.replace("tel:", "")),
+      address: { "@type": "PostalAddress", streetAddress: "вул. Академіка Кримського, 4а", addressLocality: "Київ", postalCode: "03142", addressCountry: "UA" },
+      sameAs: socials.map((s) => s.href),
+    },
+    { "@type": "Blog", name: "Блог заводу «Мехбуд»", inLanguage: "uk" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/geologica-cyrillic-shrp-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#14304A" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Guides />
+  <Factory />
+  <Pros />
+  <Calc />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>
